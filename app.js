@@ -24,11 +24,11 @@ mongoose
   .catch((err) => console.log(err));
 
 app.get("/", (req, res) => {
-  Product.find()
+   Product.find()
     .sort({ createdAt: -1 })
     .then((result) => {
       console.log(result);
-      res.render("index", { product: result });
+      res.render("index", { products: result });
     })
     .catch((err) => console.log(err));
 });
@@ -37,6 +37,15 @@ app.get("/add", (req, res) => {
 });
 app.post("/add", (req, res) => {
   const item = req.body;
-  const product = new Product({ item });
+  const product = new Product(item );
+  console.log(item);
+  console.log(product);
+    product
+      .save()
+      .then((result) => {
+        console.log("inserted");
+        res.render("index");
+      })
+      .catch((err) => console.log(err));
 });
 app.listen(3000);

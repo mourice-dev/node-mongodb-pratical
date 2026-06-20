@@ -13,7 +13,7 @@ const productSchema = new Schema({
     required: true,
   },
   price: {
-    type: Number,
+    type: String,
     required: true,
   },
 });
