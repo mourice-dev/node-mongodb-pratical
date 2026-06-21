@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <p>name: <%= product.name %>
+        </p>
+        <p>name: <%= product.description %>
+        </p>
+        <p>name: <%= product.price %>
+
+        </p>
+        <div>
+            <button id="delete" data-doc="<%=product._id%>">delete</button>
+            <button id="update" data-doc="<%=product.id %>"><a href="/edit/<%= product._id %>">edit</a></button>
+
+        </div>
+    </div>
+    <script>
+        const deleteButton = document.querySelector("#delete");
+        deleteButton.addEventListener("click", () => {
+            fetch(`/${deleteButton.dataset.doc}`, {
+                method: "DELETE",
+
+            }).then((response) => response.json()) // you have must parse your JSON into data format: this is crucial
+                .then((data) => window.location.href = data.redirect)
+                .catch((err) => console.log(err))
+        })
+        const updateButton = document.querySelector("#update");
+        updateButton.addEventListener("click", () => {
+            fetch(`/edit/${updateButton.dataset.doc}`, {
+                method: "GET",
+
+            })
+                .then((result) => console.log("redirect to edit page"))
+                .catch((err) => console.log(err))
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="display: block">
+        <form id="form">
+            <input type="text" name="name" id="name" value=" <%= product.name %>"><br>
+            <textarea name="description" id="description"
+                style="height: 200px;"><%= product.description %></textarea><br>
+            <input type="number" name="price" id="price" value="<%= product.price %>"><br>
+            <input type="submit" id="update" data-doc="<%=product._id%>">
+
+        </form>
+    </div>
+    </div>
+    <script>
+
+        const formHandle = document.querySelector("#form");
+        formHandle.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const product = {
+                name: document.querySelector("#name").value,
+                description: document.querySelector("#description").value,
+                price: document.querySelector("#price").value,
+            }
+            const updateButton = document.querySelector("#update");
+            fetch(`/edit/${updateButton.dataset.doc}`, {
+                method: "PUT",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(product)
+
+            }).then((response) => response.json()) // you have must parse your JSON into data format: this is crucial
+                .then((data) => window.location.href = data.redirect)
+                .catch((err) => console.log(err))
+        })
+    </script>
+</body>
+
+</html>

@@ -10,38 +10,65 @@
 </head>
 
 <body>
-    <div>
+    <div style="background-color: black; color: white; text-decoration: none;">
         <a href="/">Home</a>
         <a href="/add">New Product</a>
     </div>
+
     <div class="" style="">
         <% if(products.length> 0){
             products.map((product) => {
 
             %>
-            <div style="height: 150px;
-        length: 200px;
-        display: flex;
-        justify-content: space-between;
-        box-shadow:
-          0 4px 6px -1px rgba(0, 0, 0, 0.1),
-          0 2px 4px -1px rgba(0, 0, 0, 0.06);
-      ">
-                <div>
-                    <p>Name: <%= product.name %>
-                    </p>
-                    <p>Description: <%= product.description %>
-                    </p>
-                    <p>Price: <%= product.price %>
-                    </p>
-                </div>
-                <div>
-                    <button><a href="/delete">delete</a></button>
-                </div>
-            </div>
-            <% }) } %>
+            <a href=<%=product.id%>
+                <div style="
+            
+            display: flex;
+            justify-content: space-between;
+            box-shadow:
+              0 4px 6px -1px rgba(0, 0, 0, 0.1),
+              0 2px 4px -1px rgba(0, 0, 0, 0.06);
+          ">
+                    <div>
+                        <p>Name: <%= product.name %>
+                        </p>
+                        <p>Description: <%= product.description %>
+                        </p>
+                        <p>Price: <%= product.price %>
+                        </p>
+                    </div>
+            </a>
+            <div>
+                <button id="delete" data-doc="<%=product.id %>">delete</button>
+                <button id="update" data-doc="<%=product.id %>"><a href="/edit/<%= product._id %>">edit</a></button>
 
+            </div>
+            <script>
+                const deleteButton = document.querySelector("#delete");
+                deleteButton.addEventListener("click", () => {
+                    fetch(`/${deleteButton.dataset.doc}`, {
+                        method: "DELETE",
+
+                    }).then((response) => response.json()) // you have must parse your JSON into data format: this is crucial
+                        .then((data) => window.location.href = data.redirect)
+                        .catch((err) => console.log(err))
+                })
+                const updateButton = document.querySelector("#update");
+                updateButton.addEventListener("click", () => {
+                    fetch(`/edit/${updateButton.dataset.doc}`, {
+                        method: "GET",
+
+                    })
+                        .then((result) => console.log("redirect to edit page"))
+                        .catch((err) => console.log(err))
+                })
+            </script>
     </div>
+
+    <% }) } %>
+
+        </div>
+
 </body>
 
 </html>
